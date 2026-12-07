@@ -1,0 +1,8 @@
+# Arquivos gerados
+next-env.d.ts
+package-lock.json
+
+# Skills de terceiros (gerenciadas via skills-lock.json)
+.agents/
+.claude/
+skills-lock.json

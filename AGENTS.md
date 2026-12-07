@@ -5,7 +5,7 @@ Orientações para agentes de IA ao trabalhar neste repositório.
 ## Sobre o projeto
 
 **itpanytt-ia** — implementação do aplicativo **"itpanytt"** com a ajuda de agentes de IA
-(o `README.md`, em norueguês, diz: *"Implementering av applikasjonen «itpanytt» ved hjelp av AI-agenter"*).
+(o `README.md`, em norueguês, diz: _"Implementering av applikasjonen «itpanytt» ved hjelp av AI-agenter"_).
 
 ## Stack
 

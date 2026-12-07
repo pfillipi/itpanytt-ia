@@ -1,35 +1,53 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 // Carrega a biblioteca só no cliente e em um chunk separado,
 // fora do bundle inicial da página.
 const ReactConfetti = dynamic(() => import("react-confetti"), { ssr: false });
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeResize(callback: () => void) {
+  window.addEventListener("resize", callback, { passive: true });
+  return () => window.removeEventListener("resize", callback);
+}
+
+function subscribeReducedMotion(callback: () => void) {
+  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
 export default function Confetti() {
-  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
   const [done, setDone] = useState(false);
 
-  useEffect(() => {
-    if (done) return;
-    // Respeita quem prefere menos animação (e economiza CPU nesses casos).
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDone(true);
-      return;
-    }
-    const update = () => setSize({ width: window.innerWidth, height: window.innerHeight });
-    update();
-    window.addEventListener("resize", update, { passive: true });
-    return () => window.removeEventListener("resize", update);
-  }, [done]);
+  // No servidor (e na hidratação) usamos valores que não renderizam nada;
+  // o React troca para os valores reais do navegador logo em seguida.
+  const width = useSyncExternalStore(
+    subscribeResize,
+    () => window.innerWidth,
+    () => 0,
+  );
+  const height = useSyncExternalStore(
+    subscribeResize,
+    () => window.innerHeight,
+    () => 0,
+  );
+  // Respeita quem prefere menos animação (e economiza CPU nesses casos).
+  const reduceMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
+    () => true,
+  );
 
-  if (!size || done) return null;
+  if (done || reduceMotion || width === 0 || height === 0) return null;
 
   return (
     <ReactConfetti
-      width={size.width}
-      height={size.height}
+      width={width}
+      height={height}
       recycle={false}
       numberOfPieces={400}
       onConfettiComplete={() => setDone(true)}
