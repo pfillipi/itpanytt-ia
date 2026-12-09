@@ -1,6 +1,7 @@
 import Confetti from "./confetti";
 
 const TABNEWS_URL = "https://www.tabnews.com.br";
+const SITE_URL = "https://itpanytt.vercel.app/";
 
 // Página gerada estaticamente e regenerada em segundo plano (ISR) a cada 60s,
 // em vez de consultar a API do TabNews a cada requisição.
@@ -42,7 +43,7 @@ export default async function Home() {
           ? `${total.toLocaleString("pt-BR")} innholdsstykker publisert på siden`
           : "Det var ikke mulig å laste inn alt innholdet."}
         <br />
-        <a href={TABNEWS_URL} target="_blank" rel="noopener noreferrer">
+        <a href={SITE_URL} target="_blank" rel="noopener noreferrer">
           Besøk siden
         </a>
       </p>
