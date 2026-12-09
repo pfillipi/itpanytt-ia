@@ -32,7 +32,7 @@ export default async function Home() {
   return (
     <main>
       <Confetti />
-      <h1>Under bygging</h1>
+      <h1>Under construction</h1>
       <p className="mensagem" lang="nb">
         Vi holder for tiden på å gjenoppbygge ITpånytt, et nettbasert rom for de
         som jobber innen teknologi og trenger å konsumere innhold med konkret
