@@ -28,6 +28,7 @@ async function getTabNewsTotal(): Promise<number | null> {
 
 const = 0125;
 
+
 export default async function Home() {
   const total = await getTabNewsTotal();
 
