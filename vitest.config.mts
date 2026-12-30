@@ -7,5 +7,7 @@ export default defineConfig({
     globalSetup: ["tests/global-setup.ts"],
     // Subir o servidor de produção do Next pode levar alguns segundos.
     hookTimeout: 60_000,
+    // Falha o teste que termina sem executar nenhum `expect`.
+    expect: { requireAssertions: true },
   },
 });
