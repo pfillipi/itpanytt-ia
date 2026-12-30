@@ -28,6 +28,15 @@ As versões exatas estão no `package.json`.
 
 - Idioma da interface: português do Brasil (`pt-BR`).
 
+## Fluxo de trabalho (Git)
+
+- Siga o **GitHub Flow**: nunca faça commit direto na `main`; toda mudança
+  entra por uma branch própria e um Pull Request.
+- Sempre crie a branch a partir da **`main` atualizada**:
+  `git switch main && git pull --ff-only && git switch -c <nome-da-branch>`.
+- Depois do merge, volte para a `main`, atualize-a e **apague a branch local e
+  a remota** (ex.: `gh pr merge --merge --delete-branch`).
+
 ## Testes
 
 - **Toda rota precisa de um teste E2E** em `tests/`, espelhando o caminho da
